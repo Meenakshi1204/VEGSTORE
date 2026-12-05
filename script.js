@@ -43,7 +43,6 @@ function renderProducts() {
       <div class="product-visual" style="--product-bg: ${product.color}">
         <span class="product-badge">${product.tag}</span>
         <span class="product-emoji" aria-hidden="true">${product.emoji}</span>
-        <button class="quick-add" type="button" data-add="${product.id}" aria-label="Add ${product.name} to basket">+</button>
       </div>
       <div class="product-info">
         <div class="product-name-row">
@@ -51,6 +50,9 @@ function renderProducts() {
           <span class="product-price">${money(product.price)}</span>
         </div>
         <p class="product-detail">${product.detail}</p>
+        <button class="add-to-cart" type="button" data-add="${product.id}">
+          <span aria-hidden="true">＋</span> Add to cart
+        </button>
       </div>
     </article>
   `).join("");
@@ -112,6 +114,17 @@ categoryButtons.forEach((button) => {
       item.setAttribute("aria-pressed", String(selected));
     });
     renderProducts();
+  });
+});
+
+document.querySelectorAll("[data-browse-category]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const category = button.dataset.browseCategory;
+    const matchingFilter = categoryButtons.find((item) => item.dataset.category === category);
+    if (matchingFilter) matchingFilter.click();
+    searchInput.value = "";
+    renderProducts();
+    document.querySelector("#shop").scrollIntoView({ behavior: "smooth" });
   });
 });
 
