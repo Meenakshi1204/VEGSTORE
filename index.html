@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7ef" />
+    <meta
+      name="description"
+      content="Fresh, seasonal vegetables from local growers, delivered to your door."
+    />
+    <title>Gather &amp; Grow — Fresh from the farm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span>Fresh from nearby farms, right to your door.</span>
+      <span class="announcement-detail">Free delivery on orders over $35</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Gather and Grow home">
+        <span class="brand-mark" aria-hidden="true">g.</span>
+        <span>gather<span class="brand-amp">&amp;</span>grow</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#shop">Shop</a>
+        <a class="nav-link" href="#our-story">Our story</a>
+        <a class="nav-link" href="#newsletter">Journal</a>
+      </nav>
+      <div class="header-actions">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search vegetables</span>
+          <input id="search-input" type="search" placeholder="Find something..." />
+        </label>
+        <button class="cart-button" id="cart-toggle" type="button" aria-label="Open shopping basket">
+          <span aria-hidden="true">Basket</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> GOOD FOOD, GROWN CLOSE</p>
+          <h1 id="hero-title">A little more<br />goodness, <span>daily.</span></h1>
+          <p class="hero-description">
+            Seasonal vegetables, picked at their best and brought to your table with care.
+          </p>
+          <a class="button button-dark" href="#shop">
+            Shop this week's harvest <span aria-hidden="true">↗</span>
+          </a>
+          <div class="hero-note">
+            <div class="avatar-stack" aria-hidden="true">
+              <span>👩🏽‍🌾</span><span>👨🏻‍🌾</span><span>👩🏼‍🌾</span>
+            </div>
+            <p><strong>From 24 local farms</strong><br />grown with good things in mind</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A colorful harvest of fresh vegetables" role="img">
+          <div class="sun-disc"></div>
+          <span class="hero-veg hero-veg-one" aria-hidden="true">🥬</span>
+          <span class="hero-veg hero-veg-two" aria-hidden="true">🥕</span>
+          <span class="hero-veg hero-veg-three" aria-hidden="true">🍅</span>
+          <span class="hero-veg hero-veg-four" aria-hidden="true">🥑</span>
+          <span class="hero-veg hero-veg-five" aria-hidden="true">🌽</span>
+          <span class="hero-veg hero-veg-six" aria-hidden="true">🫑</span>
+          <span class="hero-veg hero-veg-seven" aria-hidden="true">🥦</span>
+          <span class="hero-scribble" aria-hidden="true">✳</span>
+          <div class="harvest-tag"><span>✿</span> Picked with care</div>
+        </div>
+        <div class="hero-bottom">
+          <span>GOOD FOOD SHOULD FEEL THIS SIMPLE</span>
+          <span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
+        </div>
+      </section>
+
+      <section class="shop-section section-wrap" id="shop" aria-labelledby="shop-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE GOOD STUFF</p>
+            <h2 id="shop-title">This week's harvest<span class="heading-period">.</span></h2>
+            <p class="section-subtitle">Picked fresh, packed with care, ready for your kitchen.</p>
+          </div>
+          <a class="text-link" href="#shop">See all produce <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="category-list" role="group" aria-label="Filter products by category">
+            <button class="category-button selected" type="button" data-category="All" aria-pressed="true">Everything <span>08</span></button>
+            <button class="category-button" type="button" data-category="Greens" aria-pressed="false">Leafy greens</button>
+            <button class="category-button" type="button" data-category="Roots" aria-pressed="false">Roots &amp; bulbs</button>
+            <button class="category-button" type="button" data-category="Seasonal" aria-pressed="false">Seasonal picks</button>
+          </div>
+          <p class="results-count" id="results-count">Showing 8 fresh picks</p>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No vegetables found. Try another search.</p>
+      </section>
+
+      <section class="story-section" id="our-story">
+        <div class="story-art" aria-hidden="true">
+          <span>🌱</span>
+          <span>🥕</span>
+          <span>🌼</span>
+          <span>🍃</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">A GOOD THING GROWS</p>
+          <h2>Closer to the<br />ground. <span>Closer to you.</span></h2>
+          <p>We work with small farms just down the road to bring you produce that's picked in season, treated with care, and full of the good stuff.</p>
+          <a class="text-link" href="#newsletter">Get to know us <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="newsletter-section" id="newsletter">
+        <div>
+          <p class="eyebrow">A NOTE FROM THE FARM</p>
+          <h2>Good things in your inbox.</h2>
+          <p>Seasonal recipes, farm stories, and first dibs on the good stuff.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="visually-hidden" for="email-input">Your email address</label>
+          <input id="email-input" type="email" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe to the newsletter">Count me in <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">g.</span><span>gather<span class="brand-amp">&amp;</span>grow</span></a>
+      <p>Good food, grown close. © 2025 Gather &amp; Grow.</p>
+      <a href="#shop">Back to the good stuff ↑</a>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">YOUR GOOD THINGS</p>
+          <h2 id="cart-title">Your basket <span class="heading-period">.</span></h2>
+        </div>
+        <button class="close-button" id="cart-close" type="button" aria-label="Close basket">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty">
+        <span aria-hidden="true">🥬</span>
+        <p>Your basket is looking a little light.</p>
+        <button class="text-link" id="keep-shopping" type="button">Let's fix that <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="cart-footer">
+        <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+        <p>Delivery calculated at checkout.</p>
+        <button class="button button-dark checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">↗</span></button>
+      </div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
